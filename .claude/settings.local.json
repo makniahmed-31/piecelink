@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/Users/user/Desktop/**)",
+      "PowerShell(dir -Recurse \"c:\\\\Users\\\\user\\\\Desktop\\\\piecelink\" | ForEach-Object { $_.FullName })",
+      "PowerShell($src = \"c:\\\\Users\\\\user\\\\Desktop\\\\piecelinktemp\"; $dst = \"c:\\\\Users\\\\user\\\\Desktop\\\\piecelink\"; $items = Get-ChildItem $src -Exclude \"README.md\",\"node_modules\"; foreach \\($item in $items\\) { Copy-Item -Path $item.FullName -Destination $dst -Recurse -Force }; Write-Output \"Copied\")"
+    ]
+  }
+}
