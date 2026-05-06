@@ -3,7 +3,7 @@
 import { auth } from '@/lib/auth';
 import connectDB from '@/lib/db';
 import Brand from '@/models/Brand';
-import { revalidateTag } from 'next/cache';
+import { revalidatePath } from 'next/cache';
 
 async function requireAdmin() {
   const session = await auth();
@@ -22,8 +22,7 @@ export async function createBrand(formData: FormData) {
     .filter(Boolean);
 
   await Brand.create({ name, models });
-  revalidateTag('brands');
-  return { success: true };
+  revalidatePath('/', 'layout');
 }
 
 export async function updateBrand(id: string, formData: FormData) {
@@ -38,14 +37,12 @@ export async function updateBrand(id: string, formData: FormData) {
     .filter(Boolean);
 
   await Brand.findByIdAndUpdate(id, { name, models });
-  revalidateTag('brands');
-  return { success: true };
+  revalidatePath('/', 'layout');
 }
 
 export async function deleteBrand(id: string) {
   await requireAdmin();
   await connectDB();
   await Brand.findByIdAndDelete(id);
-  revalidateTag('brands');
-  return { success: true };
+  revalidatePath('/', 'layout');
 }

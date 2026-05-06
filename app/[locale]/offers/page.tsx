@@ -1,68 +1,145 @@
-import { getTranslations } from 'next-intl/server';
-import { redirect } from '@/i18n/navigation';
-import { auth } from '@/lib/auth';
-import connectDB from '@/lib/db';
-import Offer from '@/models/Offer';
-import { Link } from '@/i18n/navigation';
+import { redirect } from "@/i18n/navigation";
+import { auth } from "@/lib/auth";
+import connectDB from "@/lib/db";
+import Offer from "@/models/Offer";
+import { Link } from "@/i18n/navigation";
 
-async function getUserOffers(email: string) {
+interface OfferDoc {
+  _id: string;
+  partTitle: string;
+  amount: number;
+  status: "pending" | "accepted" | "rejected";
+  createdAt: string;
+}
+
+async function getUserOffers(email: string): Promise<OfferDoc[]> {
   await connectDB();
-  const offers = await Offer.find({ buyerEmail: email }).sort({ createdAt: -1 }).lean();
+  const offers = await Offer.find({ buyerEmail: email })
+    .sort({ createdAt: -1 })
+    .lean();
   return JSON.parse(JSON.stringify(offers));
 }
 
-export default async function OffersPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function OffersPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
   const { locale } = await params;
   const session = await auth();
-  if (!session) redirect({ href: '/', locale });
+  if (!session) redirect({ href: "/", locale });
 
-  const [t, offers] = await Promise.all([
-    getTranslations('offers'),
-    getUserOffers(session!.user!.email!),
-  ]);
+  const offers = await getUserOffers(session!.user!.email!);
 
-  const statusColors: Record<string, string> = {
-    pending: 'bg-yellow-100 text-yellow-800',
-    accepted: 'bg-green-100 text-green-800',
-    rejected: 'bg-red-100 text-red-800',
+  const counts = {
+    all: offers.length,
+    pending: offers.filter((o) => o.status === "pending").length,
+    accepted: offers.filter((o) => o.status === "accepted").length,
+    rejected: offers.filter((o) => o.status === "rejected").length,
+  };
+
+  const statusBadge: Record<string, string> = {
+    pending: "bg-amber-100 text-amber-700",
+    accepted: "bg-accent/10 text-primary",
+    rejected: "bg-red-100 text-red-600",
   };
 
   return (
-    <div className="max-w-5xl mx-auto px-4 py-8">
-      <h1 className="text-3xl font-bold text-gray-900 mb-8">{t('title')}</h1>
+    <div className="min-h-screen bg-background">
+      <div className="max-w-4xl mx-auto px-6 py-10">
+        <h1 className="text-2xl font-extrabold text-zinc-900 mb-2">
+          My Offers
+        </h1>
+        <p className="text-sm text-zinc-500 mb-8">
+          Track the status of all your submitted offers.
+        </p>
 
-      {offers.length === 0 ? (
-        <div className="text-center py-20 text-gray-400">
-          <p className="mb-4">{t('noOffers')}</p>
-          <Link href="/parts" className="text-blue-600 hover:underline">Browse parts →</Link>
-        </div>
-      ) : (
-        <div className="space-y-4">
-          {offers.map((offer: any) => (
-            <div key={offer._id} className="bg-white rounded-xl border border-gray-100 shadow-sm p-5">
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <p className="font-semibold text-gray-900">{offer.partTitle}</p>
-                  <p className="text-blue-600 font-bold text-lg mt-1">
-                    {offer.amount.toLocaleString()} DZD
-                  </p>
-                  <p className="text-xs text-gray-400 mt-1">
-                    {new Date(offer.createdAt).toLocaleDateString()}
-                  </p>
-                </div>
-                <span className={`shrink-0 px-3 py-1 rounded-full text-sm font-medium ${statusColors[offer.status]}`}>
-                  {t(offer.status as 'pending' | 'accepted' | 'rejected')}
-                </span>
-              </div>
-              {offer.status === 'accepted' && (
-                <p className="mt-3 text-sm text-green-700 bg-green-50 rounded-lg px-3 py-2">
-                  {t('acceptedInfo')}
-                </p>
-              )}
+        {/* Stats */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+          {[
+            { label: "Total", value: counts.all, color: "text-zinc-800" },
+            {
+              label: "Pending",
+              value: counts.pending,
+              color: "text-amber-600",
+            },
+            {
+              label: "Accepted",
+              value: counts.accepted,
+              color: "text-primary",
+            },
+            {
+              label: "Rejected",
+              value: counts.rejected,
+              color: "text-red-500",
+            },
+          ].map(({ label, value, color }) => (
+            <div
+              key={label}
+              className="bg-white border border-zinc-200 rounded-xl p-4 text-center"
+            >
+              <p className={`text-2xl font-extrabold ${color}`}>{value}</p>
+              <p className="text-xs text-zinc-500 mt-1 font-medium">{label}</p>
             </div>
           ))}
         </div>
-      )}
+
+        {/* Offers list */}
+        {offers.length === 0 ? (
+          <div className="bg-white border border-zinc-200 rounded-xl py-20 text-center">
+            <p className="text-zinc-400 mb-4">
+              You haven&apos;t made any offers yet.
+            </p>
+            <Link
+              href="/parts"
+              className="inline-flex items-center gap-1 text-sm font-bold text-primary hover:underline cursor-pointer"
+            >
+              Browse parts →
+            </Link>
+          </div>
+        ) : (
+          <div className="space-y-3">
+            {offers.map((offer) => (
+              <div
+                key={offer._id}
+                className="bg-white border border-zinc-200 rounded-xl p-5 flex items-center justify-between gap-4"
+              >
+                <div className="min-w-0">
+                  <p className="font-semibold text-zinc-900 truncate">
+                    {offer.partTitle}
+                  </p>
+                  <p className="text-xs text-zinc-400 mt-0.5">
+                    {new Date(offer.createdAt).toLocaleDateString("en-GB", {
+                      day: "numeric",
+                      month: "short",
+                      year: "numeric",
+                    })}
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-4 shrink-0">
+                  <span className="text-primary font-extrabold text-lg whitespace-nowrap">
+                    {offer.amount.toLocaleString()} TND
+                  </span>
+                  <span
+                    className={`px-3 py-1 rounded-full text-xs font-bold ${statusBadge[offer.status]}`}
+                  >
+                    {offer.status.charAt(0).toUpperCase() +
+                      offer.status.slice(1)}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Accepted offer notice */}
+        {counts.accepted > 0 && (
+          <div className="mt-6 bg-accent/5 border border-primary/20 rounded-xl p-4 text-sm text-primary font-medium">
+            You have accepted offers! The seller will contact you via WhatsApp.
+          </div>
+        )}
+      </div>
     </div>
   );
 }

@@ -63,7 +63,7 @@ export default async function AdminDashboard() {
                 <tr key={offer._id} className="border-b border-gray-50">
                   <td className="py-2">{offer.buyerName}</td>
                   <td className="py-2 text-gray-600">{offer.partTitle}</td>
-                  <td className="py-2 font-medium">{offer.amount.toLocaleString()} DZD</td>
+                  <td className="py-2 font-medium">{offer.amount.toLocaleString()} TND</td>
                   <td className="py-2">
                     <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${
                       offer.status === 'pending' ? 'bg-yellow-100 text-yellow-800' :

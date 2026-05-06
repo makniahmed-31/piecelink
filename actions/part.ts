@@ -4,7 +4,7 @@ import { auth } from '@/lib/auth';
 import { uploadImage, deleteImage, extractPublicId } from '@/lib/cloudinary';
 import connectDB from '@/lib/db';
 import Part from '@/models/Part';
-import { revalidateTag } from 'next/cache';
+import { revalidatePath } from 'next/cache';
 
 async function requireAdmin() {
   const session = await auth();
@@ -47,7 +47,7 @@ export async function createPart(formData: FormData) {
     },
   });
 
-  revalidateTag('parts');
+  revalidatePath('/', 'layout');
   return { success: true };
 }
 
@@ -94,7 +94,7 @@ export async function updatePart(id: string, formData: FormData) {
     },
   });
 
-  revalidateTag('parts');
+  revalidatePath('/', 'layout');
   return { success: true };
 }
 
@@ -110,7 +110,7 @@ export async function deletePart(id: string) {
   }
 
   await Part.findByIdAndDelete(id);
-  revalidateTag('parts');
+  revalidatePath('/', 'layout');
   return { success: true };
 }
 
@@ -118,6 +118,5 @@ export async function markPartSold(id: string) {
   await requireAdmin();
   await connectDB();
   await Part.findByIdAndUpdate(id, { status: 'sold' });
-  revalidateTag('parts');
-  return { success: true };
+  revalidatePath('/', 'layout');
 }

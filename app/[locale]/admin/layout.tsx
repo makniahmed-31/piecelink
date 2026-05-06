@@ -1,7 +1,14 @@
-import { redirect } from '@/i18n/navigation';
-import { auth } from '@/lib/auth';
-import { Link } from '@/i18n/navigation';
-import { getTranslations } from 'next-intl/server';
+import { redirect } from "@/i18n/navigation";
+import { auth } from "@/lib/auth";
+import { Link } from "@/i18n/navigation";
+import {
+  LayoutDashboard,
+  Package,
+  MessageSquare,
+  Tag,
+  LogOut,
+} from "lucide-react";
+import { Sidebar } from "@/components/Sidebar";
 
 export default async function AdminLayout({
   children,
@@ -12,41 +19,25 @@ export default async function AdminLayout({
 }) {
   const { locale } = await params;
   const session = await auth();
-  if (!session || session.user?.role !== 'admin') {
-    redirect({ href: '/', locale });
+  if (!session || session.user?.role !== "admin") {
+    redirect({ href: "/", locale });
   }
 
-  const t = await getTranslations('admin');
+  const navItems = [
+    { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
+    { href: "/admin/parts", label: "My Listings", icon: Package },
+    { href: "/admin/offers", label: "Offers Received", icon: MessageSquare },
+    { href: "/admin/brands", label: "Brands & Models", icon: Tag },
+  ];
 
   return (
-    <div className="flex min-h-screen">
+    <div className="flex min-h-[calc(100vh-65px)]">
       {/* Sidebar */}
-      <aside className="w-56 bg-gray-900 text-gray-100 flex flex-col shrink-0">
-        <div className="p-4 border-b border-gray-700">
-          <span className="font-bold text-blue-400">PieceLink</span>
-          <span className="text-xs text-gray-400 block">Admin</span>
-        </div>
-        <nav className="flex-1 p-3 space-y-1">
-          {[
-            { href: '/admin', label: t('dashboard') },
-            { href: '/admin/parts', label: t('parts') },
-            { href: '/admin/offers', label: t('allOffers') },
-            { href: '/admin/brands', label: t('brands') },
-          ].map(({ href, label }) => (
-            <Link
-              key={href}
-              href={href}
-              className="block px-3 py-2 rounded-lg text-sm hover:bg-gray-800 transition-colors"
-            >
-              {label}
-            </Link>
-          ))}
-        </nav>
-      </aside>
+      <Sidebar session={session} />
 
       {/* Main content */}
-      <div className="flex-1 bg-gray-50 overflow-auto">
-        <div className="p-6">{children}</div>
+      <div className="flex-1 bg-zinc-50 overflow-auto">
+        <div className="p-8">{children}</div>
       </div>
     </div>
   );

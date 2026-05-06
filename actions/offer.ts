@@ -4,7 +4,7 @@ import { auth } from '@/lib/auth';
 import connectDB from '@/lib/db';
 import Part from '@/models/Part';
 import Offer from '@/models/Offer';
-import { revalidateTag } from 'next/cache';
+import { revalidatePath } from 'next/cache';
 
 export async function makeOffer(partId: string, amount: number, buyerPhone: string) {
   const session = await auth();
@@ -37,7 +37,7 @@ export async function makeOffer(partId: string, amount: number, buyerPhone: stri
     sellerPhone: part.contact.phone,
   });
 
-  revalidateTag('offers');
+  revalidatePath('/', 'layout');
   return { success: true };
 }
 
@@ -54,10 +54,10 @@ export async function acceptOffer(offerId: string) {
 
   const sellerPhone = offer.sellerPhone.replace(/\D/g, '');
   const waUrl = `https://wa.me/${sellerPhone}?text=${encodeURIComponent(
-    `Bonjour, j'ai accepté votre offre de ${offer.amount} DZD pour la pièce "${offer.partTitle}". Acheteur: ${offer.buyerName} (${offer.buyerPhone})`
+    `Bonjour, j'ai accepté votre offre de ${offer.amount} TND pour la pièce "${offer.partTitle}". Acheteur: ${offer.buyerName} (${offer.buyerPhone})`
   )}`;
 
-  revalidateTag('offers');
+  revalidatePath('/', 'layout');
   return { success: true, waUrl };
 }
 
@@ -67,6 +67,6 @@ export async function rejectOffer(offerId: string) {
 
   await connectDB();
   await Offer.findByIdAndUpdate(offerId, { status: 'rejected' });
-  revalidateTag('offers');
+  revalidatePath('/', 'layout');
   return { success: true };
 }

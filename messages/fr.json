@@ -43,7 +43,9 @@
     "viewDetails": "Voir le détail",
     "prev": "Précédent",
     "next": "Suivant",
-    "page": "Page"
+    "page": "Page",
+    "partsFound": "pièces trouvées",
+    "sortBy": "Trier par"
   },
   "part": {
     "specs": "Caractéristiques",
@@ -60,7 +62,7 @@
     "address": "Adresse",
     "whatsapp": "Contacter sur WhatsApp",
     "makeOffer": "Faire une offre",
-    "offerAmount": "Montant de votre offre (DZD)",
+    "offerAmount": "Montant de votre offre (TND)",
     "yourPhone": "Votre numéro WhatsApp",
     "submitOffer": "Soumettre l'offre",
     "loginToOffer": "Connectez-vous pour faire une offre",
@@ -106,8 +108,8 @@
     "year": "Année",
     "carBrand": "Marque véhicule",
     "carModel": "Modèle véhicule",
-    "askingPrice": "Prix affiché (DZD)",
-    "minimumPrice": "Prix minimum secret (DZD)",
+    "askingPrice": "Prix affiché (TND)",
+    "minimumPrice": "Prix minimum secret (TND)",
     "images": "Images (max 10)",
     "contactName": "Nom du vendeur",
     "contactPhone": "Téléphone vendeur",
@@ -137,6 +139,6 @@
     "edit": "Modifier",
     "delete": "Supprimer",
     "of": "sur",
-    "currency": "DZD"
+    "currency": "TND"
   }
 }
