@@ -95,63 +95,77 @@ export default async function AdminOffersPage({
           No offers found.
         </div>
       ) : (
-        <div className="bg-white border border-zinc-200 rounded-xl overflow-hidden">
-          <table className="w-full text-sm">
-            <thead className="bg-zinc-50 border-b border-zinc-200">
-              <tr className="text-left text-zinc-500 text-xs uppercase tracking-wider">
-                <th className="px-5 py-3">Part</th>
-                <th className="px-5 py-3">Buyer</th>
-                <th className="px-5 py-3">Offer Price</th>
-                <th className="px-5 py-3">Status</th>
-                <th className="px-5 py-3">Date</th>
-                <th className="px-5 py-3">Action</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-zinc-100">
-              {offers.map((offer) => (
-                <tr
-                  key={offer._id}
-                  className="hover:bg-zinc-50 transition-colors cursor-pointer"
-                >
-                  <td className="px-5 py-4">
-                    <div className="font-semibold text-zinc-900 max-w-40 truncate">
-                      {offer.partTitle}
-                    </div>
-                  </td>
-                  <td className="px-5 py-4">
-                    <div className="font-medium text-zinc-800">
-                      {offer.buyerName}
-                    </div>
-                    <div className="text-xs text-zinc-400 mt-0.5">
-                      {offer.buyerPhone}
-                    </div>
-                  </td>
-                  <td className="px-5 py-4 font-extrabold text-zinc-900">
-                    {offer.amount.toLocaleString()} TND
-                  </td>
-                  <td className="px-5 py-4">
-                    <span
-                      className={`px-2.5 py-1 rounded-full text-xs font-bold ${statusBadge[offer.status]}`}
-                    >
-                      {offer.status.charAt(0).toUpperCase() +
-                        offer.status.slice(1)}
-                    </span>
-                  </td>
-                  <td className="px-5 py-4 text-zinc-400 text-xs">
-                    {new Date(offer.createdAt).toLocaleDateString("en-GB", {
-                      day: "numeric",
-                      month: "short",
-                      year: "numeric",
-                    })}
-                  </td>
-                  <td className="px-5 py-4">
-                    <OfferActions offerId={offer._id} status={offer.status} />
-                  </td>
+        <>
+          {/* Mobile cards */}
+          <div className="md:hidden space-y-3">
+            {offers.map((offer) => (
+              <div key={offer._id} className="bg-white border border-zinc-200 rounded-xl p-4 space-y-3">
+                <div className="flex items-start justify-between gap-2">
+                  <p className="font-semibold text-zinc-900 text-sm leading-snug">{offer.partTitle}</p>
+                  <span className={`shrink-0 px-2.5 py-1 rounded-full text-xs font-bold ${statusBadge[offer.status]}`}>
+                    {offer.status.charAt(0).toUpperCase() + offer.status.slice(1)}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between text-sm">
+                  <div>
+                    <p className="font-medium text-zinc-800">{offer.buyerName}</p>
+                    <p className="text-xs text-zinc-400">{offer.buyerPhone}</p>
+                  </div>
+                  <p className="font-extrabold text-zinc-900">{offer.amount.toLocaleString()} TND</p>
+                </div>
+                <div className="flex items-center justify-between">
+                  <p className="text-xs text-zinc-400">
+                    {new Date(offer.createdAt).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
+                  </p>
+                  <OfferActions offerId={offer._id} status={offer.status} />
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Desktop table */}
+          <div className="hidden md:block bg-white border border-zinc-200 rounded-xl overflow-hidden">
+            <table className="w-full text-sm">
+              <thead className="bg-zinc-50 border-b border-zinc-200">
+                <tr className="text-left text-zinc-500 text-xs uppercase tracking-wider">
+                  <th className="px-5 py-3">Part</th>
+                  <th className="px-5 py-3">Buyer</th>
+                  <th className="px-5 py-3">Offer Price</th>
+                  <th className="px-5 py-3">Status</th>
+                  <th className="px-5 py-3">Date</th>
+                  <th className="px-5 py-3">Action</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody className="divide-y divide-zinc-100">
+                {offers.map((offer) => (
+                  <tr key={offer._id} className="hover:bg-zinc-50 transition-colors">
+                    <td className="px-5 py-4">
+                      <div className="font-semibold text-zinc-900 max-w-40 truncate">{offer.partTitle}</div>
+                    </td>
+                    <td className="px-5 py-4">
+                      <div className="font-medium text-zinc-800">{offer.buyerName}</div>
+                      <div className="text-xs text-zinc-400 mt-0.5">{offer.buyerPhone}</div>
+                    </td>
+                    <td className="px-5 py-4 font-extrabold text-zinc-900">
+                      {offer.amount.toLocaleString()} TND
+                    </td>
+                    <td className="px-5 py-4">
+                      <span className={`px-2.5 py-1 rounded-full text-xs font-bold ${statusBadge[offer.status]}`}>
+                        {offer.status.charAt(0).toUpperCase() + offer.status.slice(1)}
+                      </span>
+                    </td>
+                    <td className="px-5 py-4 text-zinc-400 text-xs">
+                      {new Date(offer.createdAt).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
+                    </td>
+                    <td className="px-5 py-4">
+                      <OfferActions offerId={offer._id} status={offer.status} />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
       )}
     </div>
   );

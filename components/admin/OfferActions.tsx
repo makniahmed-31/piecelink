@@ -47,14 +47,14 @@ export default function OfferActions({
       <button
         onClick={handleAccept}
         disabled={!!loading}
-        className="px-3 py-1.5 bg-accent text-white rounded-lg text-xs font-bold cursor-pointer hover:bg-accent-hover disabled:opacity-50 transition-colors cursor-pointer"
+        className="px-3 py-1.5 bg-primary text-white rounded-lg text-xs font-bold cursor-pointer hover:bg-primary-hover disabled:opacity-50 transition-colors cursor-pointer"
       >
         {loading === "accept" ? "…" : "Accept"}
       </button>
       <button
         onClick={handleReject}
         disabled={!!loading}
-        className="px-3 py-1.5 border border-red-400 text-red-500 rounded-lg text-xs font-bold cursor-pointer hover:bg-red-50 disabled:opacity-50 transition-colors cursor-pointer"
+        className="px-3 py-1.5 border border-accent text-accent rounded-lg text-xs font-bold cursor-pointer hover:bg-accent-hover hover:text-white disabled:opacity-50 transition-colors cursor-pointer"
       >
         {loading === "reject" ? "…" : "Reject"}
       </button>

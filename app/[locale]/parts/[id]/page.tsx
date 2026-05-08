@@ -219,7 +219,7 @@ export default async function PartDetailPage({
                   href={waUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-auto flex items-center justify-center gap-2 w-full bg-accent text-white py-2.5 rounded-lg text-sm font-bold hover:bg-accent-hover transition-colors cursor-pointer"
+                  className="mt-auto flex items-center justify-center gap-2 w-full bg-[#25D366] text-white py-2.5 rounded-lg text-sm font-bold hover:bg-accent-hover transition-colors cursor-pointer"
                 >
                   {WA_ICON}
                   Chat on WhatsApp

@@ -3,7 +3,32 @@
     "allow": [
       "Read(//c/Users/user/Desktop/**)",
       "PowerShell(dir -Recurse \"c:\\\\Users\\\\user\\\\Desktop\\\\piecelink\" | ForEach-Object { $_.FullName })",
-      "PowerShell($src = \"c:\\\\Users\\\\user\\\\Desktop\\\\piecelinktemp\"; $dst = \"c:\\\\Users\\\\user\\\\Desktop\\\\piecelink\"; $items = Get-ChildItem $src -Exclude \"README.md\",\"node_modules\"; foreach \\($item in $items\\) { Copy-Item -Path $item.FullName -Destination $dst -Recurse -Force }; Write-Output \"Copied\")"
+      "PowerShell($src = \"c:\\\\Users\\\\user\\\\Desktop\\\\piecelinktemp\"; $dst = \"c:\\\\Users\\\\user\\\\Desktop\\\\piecelink\"; $items = Get-ChildItem $src -Exclude \"README.md\",\"node_modules\"; foreach \\($item in $items\\) { Copy-Item -Path $item.FullName -Destination $dst -Recurse -Force }; Write-Output \"Copied\")",
+      "Bash(npx tsc *)",
+      "Bash(npx tsx *)",
+      "Bash(npm install *)",
+      "Bash(mkdir -p \"c:/Users/user/Desktop/piecelink/app/[locale]/auth/signin\")",
+      "Bash(mkdir -p \"c:/Users/user/Desktop/piecelink/app/[locale]/auth/signup\")",
+      "Bash(xargs sed -i 's/#108542/#e71d2f/g; s/#0d6e35/#e71d2f/g; s/#0d6e37/#e71d2f/g')",
+      "Bash(xargs sed -i 's/bg-\\\\[#e71d2f\\\\]/bg-[#F97316]/g; s/hover:bg-\\\\[#e71d2f\\\\]/hover:bg-[#e8650d]/g')",
+      "Bash(xargs sed -i 's/#e71d2f/#1E3A5F/g; s/#b91726/#162d4a/g')",
+      "Bash(xargs sed -i 's/min-h-screen bg-zinc-50/min-h-screen bg-[#F3F4F6]/g')",
+      "Bash(cd \"c:/Users/user/Desktop/piecelink\" && sed -i 's/className=\"bg-zinc-50 min-h-screen\"/className=\"bg-[#F3F4F6] min-h-screen\"/' app/\\\\[locale\\\\]/parts/page.tsx && echo \"done\")",
+      "Bash(xargs sed -i 's/hover:bg-\\\\[#F97316\\\\]/hover:bg-[#e8650d]/g')",
+      "Bash(xargs sed -i 's/className=\"\\\\\\([^\"]*\\\\\\)transition-colors\\\\\\([^\"]*\\\\\\)\"/className=\"\\\\1transition-colors cursor-pointer\\\\2\"/g')",
+      "Bash(xargs sed -i 's/className=\"\\\\\\([^\"]*\\\\\\)hover:underline\\\\\\([^\"]*\\\\\\)\"/className=\"\\\\1hover:underline cursor-pointer\\\\2\"/g; s/className=\"\\\\\\([^\"]*\\\\\\)hover:text-\\\\\\([^\"]*\\\\\\)\"/className=\"\\\\1hover:text-\\\\2 cursor-pointer\"/g; s/className=\"\\\\\\([^\"]*\\\\\\)rounded-\\\\\\([^\"]*\\\\\\) text-xs font-bold\\\\\\([^\"]*\\\\\\)\"/className=\"\\\\1rounded-\\\\2 text-xs font-bold cursor-pointer\\\\3\"/g')",
+      "Bash(xargs sed -i 's/bg-\\\\[#1E3A5F\\\\]\\\\/\\\\\\([0-9]*\\\\\\)/bg-primary\\\\/\\\\1/g; s/bg-\\\\[#1E3A5F\\\\]/bg-primary/g; s/bg-\\\\[#1e3a5f\\\\]/bg-primary/g; s/text-\\\\[#1E3A5F\\\\]/text-primary/g; s/text-\\\\[#1e3a5f\\\\]/text-primary/g; s/border-\\\\[#1E3A5F\\\\]\\\\/\\\\\\([0-9]*\\\\\\)/border-primary\\\\/\\\\1/g; s/border-\\\\[#1E3A5F\\\\]/border-primary/g; s/ring-\\\\[#1E3A5F\\\\]\\\\/\\\\\\([0-9]*\\\\\\)/ring-primary\\\\/\\\\1/g; s/ring-\\\\[#1E3A5F\\\\]/ring-primary/g; s/focus:ring-\\\\[#1E3A5F\\\\]\\\\/\\\\\\([0-9]*\\\\\\)/focus:ring-primary\\\\/\\\\1/g; s/focus:ring-\\\\[#1E3A5F\\\\]/focus:ring-primary/g; s/focus:border-\\\\[#1E3A5F\\\\]/focus:border-primary/g; s/hover:text-\\\\[#1E3A5F\\\\]/hover:text-primary/g; s/hover:border-\\\\[#1E3A5F\\\\]/hover:border-primary/g; s/hover:bg-\\\\[#162d4a\\\\]/hover:bg-primary-hover/g; s/accent-\\\\[#1E3A5F\\\\]/accent-primary/g')",
+      "Bash(xargs sed -i 's/bg-\\\\[#F97316\\\\]\\\\/\\\\\\([0-9]*\\\\\\)/bg-accent\\\\/\\\\1/g; s/bg-\\\\[#f97316\\\\]\\\\/\\\\\\([0-9]*\\\\\\)/bg-accent\\\\/\\\\1/g; s/bg-\\\\[#F97316\\\\]/bg-accent/g; s/bg-\\\\[#f97316\\\\]/bg-accent/g; s/bg-\\\\[#F97316\\\\]\\\\/5/bg-accent\\\\/5/g; s/text-\\\\[#F97316\\\\]/text-accent/g; s/text-\\\\[#f97316\\\\]/text-accent/g; s/hover:bg-\\\\[#e8650d\\\\]/hover:bg-accent-hover/g; s/bg-\\\\[#F3F4F6\\\\]/bg-background/g; s/bg-\\\\[#f3f4f6\\\\]/bg-background/g')",
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)",
+      "Bash(git push *)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "WebFetch(domain:api.github.com)",
+      "Bash(curl -s https://api.github.com/repos/filippofilip95/car-logos-dataset/contents/logos/optimized)",
+      "PowerShell($response = Invoke-WebRequest -Uri \"https://api.github.com/repos/filippofilip95/car-logos-dataset/contents/logos/optimized\" -UseBasicParsing; $json = $response.Content | ConvertFrom-Json; $names = $json | ForEach-Object { $_.name }; $names -join \", \")"
+    ],
+    "additionalDirectories": [
+      "C:\\Users\\user\\Desktop\\piecelink\\app\\[locale]\\parts"
     ]
   }
 }

@@ -1,6 +1,8 @@
+import Image from "next/image";
 import connectDB from "@/lib/db";
 import Brand from "@/models/Brand";
-import { createBrand, deleteBrand } from "@/actions/brand";
+import { deleteBrand } from "@/actions/brand";
+import BrandForm from "@/components/admin/BrandForm";
 
 async function getBrands() {
   await connectDB();
@@ -31,9 +33,14 @@ export default async function AdminBrandsPage() {
                 className="bg-white border border-zinc-200 rounded-xl p-4"
               >
                 <div className="flex items-center justify-between mb-2">
-                  <span className="font-semibold text-zinc-900">
-                    {brand.name}
-                  </span>
+                  <div className="flex items-center gap-2">
+                    {brand.logo && (
+                      <div className="relative w-8 h-8 shrink-0">
+                        <Image src={brand.logo} alt={brand.name} fill className="object-contain" />
+                      </div>
+                    )}
+                    <span className="font-semibold text-zinc-900">{brand.name}</span>
+                  </div>
                   <form action={deleteBrand.bind(null, brand._id)}>
                     <button
                       type="submit"
@@ -59,40 +66,8 @@ export default async function AdminBrandsPage() {
         </div>
         {/* Add brand form */}
         <div className="bg-white border border-zinc-200 rounded-xl p-5 self-start">
-          <h2 className="font-semibold text-zinc-800 mb-4">
-            Ajouter une Marque
-          </h2>
-          <form action={createBrand} className="space-y-4">
-            <div>
-              <label className="block text-sm font-medium text-zinc-700 mb-1">
-                Nom de la marque *
-              </label>
-              <input
-                name="name"
-                required
-                placeholder="ex: Toyota"
-                className="w-full border border-zinc-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary/30 focus:border-primary outline-none"
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-zinc-700 mb-1">
-                Modèles (un par ligne) *
-              </label>
-              <textarea
-                name="models"
-                required
-                rows={5}
-                placeholder={"Corolla\nCamry\nRAV4\nHilux"}
-                className="w-full border border-zinc-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary/30 focus:border-primary outline-none font-mono"
-              />
-            </div>
-            <button
-              type="submit"
-              className="bg-accent text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-accent-hover transition-colors cursor-pointer"
-            >
-              Ajouter la Marque
-            </button>
-          </form>
+          <h2 className="font-semibold text-zinc-800 mb-4">Add Brand</h2>
+          <BrandForm cloudName={process.env.CLOUDINARY_CLOUD_NAME!} />
         </div>
       </div>
     </div>

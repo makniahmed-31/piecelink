@@ -96,6 +96,11 @@ export default async function PartsPage({
     getBrands(),
   ]);
 
+  const logoMap: Record<string, string> = {};
+  for (const b of brands) {
+    if (b.logo) logoMap[b.name] = b.logo;
+  }
+
   return (
     <div className="bg-background min-h-screen">
       <div className="max-w-7xl mx-auto px-6 py-8">
@@ -139,7 +144,7 @@ export default async function PartsPage({
               <>
                 <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
                   {parts.map((part: any) => (
-                    <PartCard key={part._id} part={part} />
+                    <PartCard key={part._id} part={part} brandLogo={logoMap[part.carBrand]} />
                   ))}
                 </div>
 

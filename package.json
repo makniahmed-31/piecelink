@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "seed": "tsx scripts/seed-brands.ts"
+    "seed": "tsx scripts/seed-brands.ts",
+    "seed:logos": "tsx scripts/seed-logos.ts"
   },
   "dependencies": {
     "@auth/mongodb-adapter": "^3.11.2",

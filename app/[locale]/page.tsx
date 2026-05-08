@@ -41,9 +41,9 @@ export default async function Home() {
   const [parts, brands] = await Promise.all([getLatestParts(), getBrands()]);
 
   return (
-    <div className="min-h-screen bg-background text-zinc-900 font-sans">
+    <div className="min-h-screen p-5 xl:p-0 bg-background text-zinc-900 font-sans">
       {/* Hero */}
-      <section className="pt-4 max-w-7xl mx-auto">
+      <section className="pt-4 pb-4 lg:p-0 max-w-7xl mx-auto">
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div>
             <h1 className="text-5xl font-extrabold leading-tight tracking-tight">
@@ -137,12 +137,12 @@ export default async function Home() {
           </div>
         )}
       </section>
-      <section className="px-8 py-16 max-w-7xl mx-auto">
-        <div className="mt-10">
+      <section className="py-8 lg:py-16 max-w-7xl mx-auto">
+        <div className="mt-5 lg:mt-10">
           <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-4">
             Shop by Category
           </h3>
-          <div className="flex gap-4">
+          <div className="flex gap-4 flex-wrap">
             <Link
               href="/parts?type=electrical"
               className="flex-1 bg-white p-4 border rounded-xl flex items-center gap-4 hover:shadow-md transition-shadow"
@@ -171,7 +171,7 @@ export default async function Home() {
         </div>
       </section>
       {/* Popular Brands */}
-      <section className="max-w-7xl mx-auto px-8 pb-20">
+      <section className="max-w-7xl mx-auto pb-20">
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-xl font-bold">Popular Brands</h2>
           <Link
@@ -188,7 +188,13 @@ export default async function Home() {
               href={`/parts?brand=${encodeURIComponent(brand.name)}`}
               className="px-5 py-2.5 bg-white border border-zinc-200 rounded-lg flex items-center gap-2.5 hover:border-primary hover:text-primary transition-colors cursor-pointer cursor-pointer"
             >
-              <div className="w-5 h-5 bg-zinc-200 rounded-full shrink-0" />
+              {brand.logo ? (
+                <div className="relative w-6 h-6 shrink-0">
+                  <Image src={brand.logo} alt={brand.name} fill className="object-contain" />
+                </div>
+              ) : (
+                <div className="w-6 h-6 bg-zinc-100 rounded-full shrink-0" />
+              )}
               <span className="text-sm font-semibold">{brand.name}</span>
             </Link>
           ))}

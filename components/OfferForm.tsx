@@ -147,7 +147,7 @@ export default function OfferForm({
       <button
         type="submit"
         disabled={status === "loading"}
-        className="w-full bg-accent text-white py-2.5 rounded-lg font-bold text-sm hover:bg-accent-hover transition-colors cursor-pointer disabled:opacity-60"
+        className="w-full bg-primary text-white py-2.5 rounded-lg font-bold text-sm hover:bg-primary-hover transition-colors cursor-pointer disabled:opacity-60"
       >
         {status === "loading" ? "Submitting..." : "Submit Offer"}
       </button>

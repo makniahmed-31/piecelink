@@ -16,7 +16,7 @@ interface Part {
   status: string;
 }
 
-export default function PartCard({ part }: { part: Part }) {
+export default function PartCard({ part, brandLogo }: { part: Part; brandLogo?: string }) {
   const conditionLabel: Record<string, string> = {
     new: "New",
     used: "Used",
@@ -53,7 +53,14 @@ export default function PartCard({ part }: { part: Part }) {
       </div>
 
       <div className="p-3">
-        <h3 className="font-bold text-zinc-800 truncate">{part.title}</h3>
+        <div className="flex items-center gap-2 mb-1">
+          {brandLogo && (
+            <div className="relative w-5 h-5 shrink-0">
+              <Image src={brandLogo} alt={part.carBrand} fill className="object-contain" />
+            </div>
+          )}
+          <h3 className="font-bold text-zinc-800 truncate">{part.title}</h3>
+        </div>
         <p className="text-xs text-zinc-400 mb-2">
           {part.carBrand} {part.carModel} {part.year}
         </p>
