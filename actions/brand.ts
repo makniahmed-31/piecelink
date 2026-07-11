@@ -12,34 +12,20 @@ cloudinary.config({
   api_secret: process.env.CLOUDINARY_API_SECRET!,
 });
 
-const GITHUB_BASE =
-  'https://raw.githubusercontent.com/filippofilip95/car-logos-dataset/master/logos/thumb';
-
 function toSlug(name: string): string {
   return name
     .toLowerCase()
     .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
+    .replace(/\p{M}/gu, '')
     .replace(/[^a-z0-9\s-]/g, '')
     .trim()
     .replace(/\s+/g, '-');
 }
 
-async function fetchBrandLogo(name: string): Promise<string> {
+function buildCloudinaryUrl(name: string): string {
   const slug = toSlug(name);
-  const githubUrl = `${GITHUB_BASE}/${slug}.png`;
-  const check = await fetch(githubUrl, { method: 'HEAD' }).catch(() => null);
-  if (!check?.ok) return '';
-  try {
-    const result = await cloudinary.uploader.upload(githubUrl, {
-      folder: 'piecelink/brand-logos',
-      public_id: slug,
-      overwrite: false,
-    });
-    return result.secure_url;
-  } catch {
-    return '';
-  }
+  const cloudName = process.env.CLOUDINARY_CLOUD_NAME!;
+  return `https://res.cloudinary.com/${cloudName}/image/upload/piecelink/brand-logos/${slug}.png`;
 }
 
 async function requireAdmin() {
@@ -71,9 +57,10 @@ export async function createBrand(formData: FormData) {
     });
     logo = result.secure_url;
   } else {
-    logo = await fetchBrandLogo(name);
+    logo = buildCloudinaryUrl(name);
   }
-  await Brand.create({ name, models, logo });
+  const brand = await Brand.create({ name, models });
+  if (logo) await Brand.collection.updateOne({ _id: brand._id }, { $set: { logo } });
   revalidatePath('/', 'layout');
 }
 
@@ -89,6 +76,28 @@ export async function updateBrand(id: string, formData: FormData) {
     .filter(Boolean);
 
   await Brand.findByIdAndUpdate(id, { name, models });
+  revalidatePath('/', 'layout');
+}
+
+export async function updateBrandLogo(id: string, formData: FormData) {
+  await requireAdmin();
+  await connectDB();
+
+  const logoFile = formData.get('logoFile') as File | null;
+  if (!logoFile || logoFile.size === 0) return;
+
+  const brand = await Brand.findById(id).lean() as { name: string } | null;
+  if (!brand) return;
+
+  const arrayBuffer = await logoFile.arrayBuffer();
+  const base64 = Buffer.from(arrayBuffer).toString('base64');
+  const dataUri = `data:${logoFile.type};base64,${base64}`;
+  const result = await cloudinary.uploader.upload(dataUri, {
+    folder: 'piecelink/brand-logos',
+    public_id: toSlug(brand.name),
+    overwrite: true,
+  });
+  await Brand.findByIdAndUpdate(id, { logo: result.secure_url });
   revalidatePath('/', 'layout');
 }
 

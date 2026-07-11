@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
 import { auth } from '@/lib/auth';
 import Navbar from '@/components/Navbar';
+import HtmlAttributes from '@/components/HtmlAttributes';
 import '@/app/globals.css';
 
 export const metadata: Metadata = {
@@ -31,13 +32,12 @@ export default async function LocaleLayout({
   const dir = locale === 'ar' ? 'rtl' : 'ltr';
 
   return (
-    <html lang={locale} dir={dir}>
-      <body className="min-h-screen bg-gray-50 text-gray-900 antialiased">
-        <NextIntlClientProvider messages={messages}>
-          <Navbar session={session} locale={locale} />
-          <main>{children}</main>
-        </NextIntlClientProvider>
-      </body>
-    </html>
+    <NextIntlClientProvider messages={messages}>
+      <HtmlAttributes lang={locale} dir={dir} />
+      <div className="min-h-screen bg-gray-50 text-gray-900 antialiased">
+        <Navbar session={session} locale={locale} />
+        <main>{children}</main>
+      </div>
+    </NextIntlClientProvider>
   );
 }

@@ -3,16 +3,16 @@ import connectDB from "@/lib/db";
 import Brand from "@/models/Brand";
 import { deleteBrand } from "@/actions/brand";
 import BrandForm from "@/components/admin/BrandForm";
+import BrandLogoUpload from "@/components/admin/BrandLogoUpload";
 
 async function getBrands() {
   await connectDB();
   const brands = await Brand.find().sort({ name: 1 }).lean();
   return JSON.parse(JSON.stringify(brands));
 }
-
 export default async function AdminBrandsPage() {
   const brands = await getBrands();
-
+  console.log("brands", brands);
   return (
     <div>
       <h1 className="text-2xl font-bold text-zinc-900 mb-6">
@@ -36,19 +36,28 @@ export default async function AdminBrandsPage() {
                   <div className="flex items-center gap-2">
                     {brand.logo && (
                       <div className="relative w-8 h-8 shrink-0">
-                        <Image src={brand.logo} alt={brand.name} fill className="object-contain" />
+                        <img
+                          src={brand.logo}
+                          alt={brand.name}
+                          className="object-contain"
+                        />
                       </div>
                     )}
-                    <span className="font-semibold text-zinc-900">{brand.name}</span>
+                    <span className="font-semibold text-zinc-900">
+                      {brand.name}
+                    </span>
                   </div>
-                  <form action={deleteBrand.bind(null, brand._id)}>
-                    <button
-                      type="submit"
-                      className="text-xs text-red-500 hover:text-red-700 hover:underline cursor-pointer font-medium cursor-pointer"
-                    >
-                      Supprimer
-                    </button>
-                  </form>
+                  <div className="flex items-center gap-3">
+                    <BrandLogoUpload id={brand._id} hasLogo={!!brand.logo} />
+                    <form action={deleteBrand.bind(null, brand._id)}>
+                      <button
+                        type="submit"
+                        className="text-xs text-red-500 hover:text-red-700 hover:underline cursor-pointer font-medium"
+                      >
+                        Supprimer
+                      </button>
+                    </form>
+                  </div>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {brand.models.map((m: string) => (

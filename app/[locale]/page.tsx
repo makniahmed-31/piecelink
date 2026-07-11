@@ -20,6 +20,7 @@ interface PartDoc {
 interface BrandDoc {
   _id: string;
   name: string;
+  logo?: string;
 }
 
 async function getLatestParts() {
@@ -190,7 +191,11 @@ export default async function Home() {
             >
               {brand.logo ? (
                 <div className="relative w-6 h-6 shrink-0">
-                  <Image src={brand.logo} alt={brand.name} fill className="object-contain" />
+                  <img
+                    src={brand.logo}
+                    alt={brand.name}
+                    className="object-contain"
+                  />
                 </div>
               ) : (
                 <div className="w-6 h-6 bg-zinc-100 rounded-full shrink-0" />

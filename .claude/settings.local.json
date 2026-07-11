@@ -25,7 +25,15 @@
       "WebFetch(domain:raw.githubusercontent.com)",
       "WebFetch(domain:api.github.com)",
       "Bash(curl -s https://api.github.com/repos/filippofilip95/car-logos-dataset/contents/logos/optimized)",
-      "PowerShell($response = Invoke-WebRequest -Uri \"https://api.github.com/repos/filippofilip95/car-logos-dataset/contents/logos/optimized\" -UseBasicParsing; $json = $response.Content | ConvertFrom-Json; $names = $json | ForEach-Object { $_.name }; $names -join \", \")"
+      "PowerShell($response = Invoke-WebRequest -Uri \"https://api.github.com/repos/filippofilip95/car-logos-dataset/contents/logos/optimized\" -UseBasicParsing; $json = $response.Content | ConvertFrom-Json; $names = $json | ForEach-Object { $_.name }; $names -join \", \")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" \"https://res.cloudinary.com/dtcogssxh/image/upload/piecelink/brand-logos/citroen.png\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" \"https://res.cloudinary.com/dtcogssxh/image/upload/piecelink/brand-logos/citroen\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" \"https://raw.githubusercontent.com/filippofilip95/car-logos-dataset/master/logos/optimized/citroen.png\")",
+      "Bash(node -e ' *)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" \"https://res.cloudinary.com/dtcogssxh/image/upload/v1778255415/piecelink/brand-logos/citroen.png\")",
+      "Bash(curl -s \"https://api.github.com/repos/filippofilip95/car-logos-dataset/contents/logos/optimized\")",
+      "Bash(node -e \"const d=require\\('fs'\\).readFileSync\\('/dev/stdin','utf8'\\); const files=JSON.parse\\(d\\); files.filter\\(f=>f.name.includes\\('citro'\\)\\).forEach\\(f=>console.log\\(f.name\\)\\);\")",
+      "Bash(python -c \"import sys,json; files=json.load\\(sys.stdin\\); print\\([f['name'] for f in files if 'citro' in f['name'].lower\\(\\)]\\)\")"
     ],
     "additionalDirectories": [
       "C:\\Users\\user\\Desktop\\piecelink\\app\\[locale]\\parts"
